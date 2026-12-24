@@ -203,7 +203,7 @@ page("/support/", "Support — Chaturanga",
 <h3>How do I set the app up for a child?</h3>
 <p>Under <strong>Me</strong>, set <strong>Who is playing</strong> to <strong>A child</strong>. The child version uses large picture tiles, shows no rating number, and keeps settings behind a question for a grown-up.</p>
 <h3>Where are my past games?</h3>
-<p>Under <strong>Me</strong>, then <strong>My games</strong>. Open any game to replay it; chess and chaturanga games also have a move-by-move review.</p>
+<p>Under <strong>Me</strong>, then <strong>My games</strong>. Open any game to replay it; every finished game also has a move-by-move review.</p>
 <h3>Does the app need a connection or an account?</h3>
 <p>Not in this version: everything runs on your device, and there is nothing to sign in to. If a later version adds online play or accounts, this page and the Privacy Policy will say so first.</p>
 <h3>How do I delete my data?</h3>
