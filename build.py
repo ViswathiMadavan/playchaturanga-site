@@ -5,7 +5,7 @@ import os
 
 SUPPORT = "support@playchaturanga.com"
 PRIVACY = "privacy@playchaturanga.com"
-UPDATED = "November 24, 2026"
+UPDATED = "December 24, 2026"
 NAV = [("/", "Home"), ("/support/", "Support"), ("/privacy/", "Privacy"), ("/terms/", "Terms")]
 
 
@@ -25,6 +25,15 @@ def page(path, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
+<link rel="canonical" href="https://playchaturanga.com%s">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chaturanga">
+<meta property="og:description" content="Chess, the ancient game it came from, and four armies on one board.">
+<meta property="og:url" content="https://playchaturanga.com%s">
+<meta property="og:image" content="https://playchaturanga.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -41,7 +50,7 @@ def page(path, title, desc, body):
 </footer>
 </body>
 </html>
-""" % (title, desc, "".join(links), body.strip(), mail(SUPPORT))
+""" % (title, desc, path, path, "".join(links), body.strip(), mail(SUPPORT))
     out = "index.html" if path == "/" else os.path.join(path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w") as f:
@@ -62,13 +71,13 @@ page("/", "Chaturanga — chess, the ancient game it came from, and four-player 
 <li><strong>Four-player</strong>Four armies on one board, every player for themselves.</li>
 <li><strong>Four-player teams</strong>Two against two.</li>
 </ul>
-<h2>What is in it</h2>
+<h2>What you get</h2>
 <ul>
 <li>A computer opponent for every game, picked for your level.</li>
-<li>Puzzles, openings and endgames to practise, chosen for you.</li>
-<li>A review of each finished chess and chaturanga game.</li>
+<li>Puzzles, openings and endgames to practice, chosen for you.</li>
+<li>A review of each finished game: what went wrong, why, and what was better.</li>
 <li>A simpler, picture-based version for children.</li>
-<li>Everything works without a connection and without an account.</li>
+<li>In this first version everything runs on your device: you can play without a connection and without signing in.</li>
 </ul>
 <h2>Availability</h2>
 <p>Chaturanga is being prepared for the App Store. This page will link to it when it is released.</p>
@@ -84,15 +93,15 @@ page("/privacy/", "Privacy Policy — Chaturanga",
 <p>This policy covers the Chaturanga app for iPhone and iPad and this website. If anything in it is unclear, write to {privacy}.</p>
 <div class="summary">
 <ul>
-<li>There is no account. Your games, ratings, progress and settings are stored only on your device.</li>
-<li>The app has no advertising and does not track you.</li>
+<li>This version has no accounts. Your games, ratings, progress and settings are stored on your device.</li>
+<li>This version has no advertising and does not track you.</li>
 <li>Nothing is sent anywhere unless you turn on crash reports or choose to email us.</li>
 <li>We do not sell or share personal information.</li>
 </ul>
 </div>
 
 <h2 id="on-device">What stays on your device</h2>
-<p>The app stores the following on your device and nowhere else:</p>
+<p>This version of the app stores the following on your device:</p>
 <ul>
 <li>The games you play and their reviews.</li>
 <li>Your rating in each game, your puzzle rating, and your progress in puzzles, lessons, openings and endgames.</li>
@@ -102,8 +111,8 @@ page("/privacy/", "Privacy Policy — Chaturanga",
 <p>The app asks for no name, email address, birth date, location, contacts, photos, camera or microphone. All play, including the computer opponent and game review, runs on the device.</p>
 
 <h2 id="leaves-device">What can leave your device</h2>
-<p><strong>Crash reports, only if you turn them on.</strong> The setting "Share crash reports" is off unless you switch it on. When it is on and the app crashes, a report is sent through Firebase Crashlytics, a service run by Google. A report contains technical details of the crash, your device model, system version, app version and an identifier for the app installation. It does not contain your name, email address or your games. Google processes these reports for us under its own terms and keeps them for a limited period (90 days at the time of writing). You can switch the setting off at any time in the app.</p>
-<p><strong>Problem reports and emails, only if you send them.</strong> "Report a problem" in the app prepares an email in your own mail app. It contains what you wrote and, if you leave "Attach device details" on, your device model, system version, app version and the app's recent activity log. Nothing is sent until you press Send. If you email us, we receive your email address and whatever you write, and we use them only to answer you and fix the problem.</p>
+<p><strong>Crash reports, only if you turn them on.</strong> The setting "Share crash reports" is off unless you switch it on. The app contacts Google only after you switch it on. Then, if the app crashes, a report is sent through Firebase Crashlytics, a service run by Google, which also counts each start of the app. A report contains technical details of the crash, your device model, system version, app version and an identifier for the app installation. It does not contain your name, email address or your games. Google processes these reports for us under its own terms and keeps them for a limited period (90 days at the time of writing). You can switch the setting off at any time in the app.</p>
+<p><strong>Problem reports and emails, only if you send them.</strong> "Report a problem" in the app prepares an email in your own mail app. It contains what you wrote and, if you leave "Attach device details" on, your device model, system version, app version, free storage and the app's recent activity log. Nothing is sent until you press Send. If you email us, we receive your email address and whatever you write, and we use them only to answer you and fix the problem.</p>
 <p><strong>Information from Apple.</strong> Apple gives app developers combined figures such as download counts and crash counts, and only from people who agreed in their device settings to share them with developers. These figures do not identify anyone.</p>
 
 <h2 id="do-not">What we do not do</h2>
@@ -119,7 +128,7 @@ page("/privacy/", "Privacy Policy — Chaturanga",
 <p>We do not sell personal information and do not share it for advertising. The only outside party that processes any data from the app is Google, for crash reports, and only when you have turned them on.</p>
 
 <h2 id="children">Children</h2>
-<p>Children can use the app, and it has a version designed for them. The app does not knowingly collect personal information from children, or from anyone: it works without an account and asks for no personal details. In the child version, settings, links that leave the app and sending email sit behind a question meant for a grown-up. "Share crash reports" is off unless a grown-up switches it on.</p>
+<p>Children can use the app, and it has a version designed for them. The app does not knowingly collect personal information from children, or from anyone: this version works without an account and asks for no personal details. In the child version, settings, links that leave the app and sending email sit behind a question meant for a grown-up. "Share crash reports" is off unless a grown-up switches it on.</p>
 <p>If you believe a child has sent us personal information by email, write to {privacy} and we will delete it.</p>
 
 <h2 id="choices">Your choices</h2>
@@ -131,7 +140,7 @@ page("/privacy/", "Privacy Policy — Chaturanga",
 <p id="rights"><span id="gdpr"></span><span id="india"></span><span id="russia"></span><span id="international"></span>Depending on where you live, you may have legal rights to see, correct or delete personal information held about you, and to object to how it is used. Because the app keeps your data on your device and we hold no account for you, the only personal information we can hold is email you sent us. To use any of these rights, write to {privacy}; we answer within 30 days.</p>
 
 <h2 id="website">This website</h2>
-<p>This website sets no cookies and uses no analytics. It is hosted by GitHub Pages and served through Cloudflare, which, like any web host, process technical data such as your IP address in order to deliver the pages. Email to our addresses is forwarded by Cloudflare to our inbox.</p>
+<p>This website sets no cookies and uses no analytics. It is hosted by GitHub Pages, which, like any web host, processes technical data such as your IP address in order to deliver the pages. Email to our addresses is forwarded by Cloudflare to our inbox.</p>
 
 <h2 id="changes">Changes to this policy</h2>
 <p>If the app starts to handle data differently, for example if accounts, online play or purchases are added, this policy will be updated before that version is released, and the date at the top will change.</p>
@@ -151,7 +160,7 @@ page("/terms/", "Terms of Use — Chaturanga",
 <p>You may install and use the app on devices you own or control, for your own personal, non-commercial use, as allowed by the App Store's usage rules. A parent or guardian should agree to these terms on behalf of a child who uses the app.</p>
 
 <h2>What belongs to us</h2>
-<p>The app, its game engine and evaluation files, its puzzles, lessons, artwork and text belong to the developer of Chaturanga and are protected by law. You may not copy, extract, reverse engineer, modify, redistribute or sell any part of the app, except where the law gives you a right that these terms cannot remove.</p>
+<p>The app, its game engine and evaluation files, lessons, artwork and text belong to the developer of Chaturanga or are used with permission, and are protected by law. Some material, including most chess puzzles, comes from public sources listed under Acknowledgements in the app. You may not copy, extract, reverse engineer, modify, redistribute or sell any part of the app, except where the law gives you a right that these terms cannot remove.</p>
 
 <h2>What belongs to you</h2>
 <p>The games you play are yours. The app stores them on your device, and you can export or delete them.</p>
@@ -184,7 +193,7 @@ page("/support/", "Support — Chaturanga",
 
 <h2>Common questions</h2>
 <h3>How is my opponent chosen?</h3>
-<p>The app picks a level you can beat about six games in ten and moves it as you improve. <strong>Easier</strong> and <strong>Harder</strong> on the home screen shift it one step, and <strong>Game options</strong> lets you choose any level.</p>
+<p>The app picks a level from what you told it about your experience, then moves it up or down with your results. <strong>Easier</strong> and <strong>Harder</strong> on the home screen shift it one step, and <strong>Game options</strong> lets you choose any level.</p>
 <h3>What is my rating?</h3>
 <p>Each game has its own rating, kept on your device. It moves after every finished game against the computer. The first few games move it faster while the app finds your level.</p>
 <h3>How are puzzles chosen?</h3>
@@ -196,10 +205,18 @@ page("/support/", "Support — Chaturanga",
 <h3>Where are my past games?</h3>
 <p>Under <strong>Me</strong>, then <strong>My games</strong>. Open any game to replay it; chess and chaturanga games also have a move-by-move review.</p>
 <h3>Does the app need a connection or an account?</h3>
-<p>No. Everything runs on your device, and there is nothing to sign in to.</p>
+<p>Not in this version: everything runs on your device, and there is nothing to sign in to. If a later version adds online play or accounts, this page and the Privacy Policy will say so first.</p>
 <h3>How do I delete my data?</h3>
 <p>Everything the app stores is on your device. Delete single games in <strong>My games</strong>, or delete the app to remove all of it. See the <a href="/privacy/">Privacy Policy</a> for details.</p>
 <h3>I have a new phone. Where is my progress?</h3>
 <p>Progress is stored on the device and is included in a device backup. If you set up the new phone from a backup of the old one, your games and ratings should come with it.</p>
 """.format(support=mail(SUPPORT)))
 print("pages written")
+
+with open("404.html", "w") as f:
+    f.write(open("index.html").read().replace("<main>", "<main>\n<h1>This page does not exist</h1>\n<p><a href=\"/\">Go to the start page</a></p>\n<!--", 1).replace("</main>", "-->\n</main>", 1))
+with open("robots.txt", "w") as f:
+    f.write("User-agent: *\nAllow: /\nSitemap: https://playchaturanga.com/sitemap.xml\n")
+with open("sitemap.xml", "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join("<url><loc>https://playchaturanga.com%s</loc></url>\n" % path for path, _ in NAV) + "</urlset>\n")
